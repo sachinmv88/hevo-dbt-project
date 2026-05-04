@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: customers
+    description: "One record per customer with order and payment aggregates"
+    columns:
+      - name: customer_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+      - name: first_name
+        tests:
+          - not_null
+      - name: first_order
+        description: "Date of the first order"
+      - name: most_recent_order
+        description: "Date of the most recent order"
+      - name: number_of_orders
+        description: "Total number of orders"
+        tests:
+          - not_null
+      - name: customer_lifetime_value
+        description: "Sum of all payments"
+        tests:
+          - not_null
